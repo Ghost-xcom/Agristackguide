@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌱 Agristack guiding model · kid‑friendly</title>
+
+  <!-- Link to your external CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="guide-card">
+
+    <!-- MAIN HEADER (childlike) with two buttons -->
+    <h1>
+      <span>🌾 AGRI<span style="background:#f7e2a0; border-radius: 50px; padding:0 8px;">STACK</span></span>
+      <span style="font-size: 1.9rem; background: #f1fad3;"> guiding model</span>
+    </h1>
+
+    <!-- Two prominent buttons: Digital Crop Survey & Farmer Registry -->
+    <div class="header-buttons">
+      <button class="header-btn" id="cropSurveyBtn">
+        🌽 Digital Crop Survey
+      </button>
+      <button class="header-btn" id="farmerRegistryBtn">
+        🧑‍🌾 Farmer Registry
+      </button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SUB-BUTTONS PANEL — appears when a main button is clicked    -->
+    <!-- ============================================================ -->
+    <div id="subButtonPanel" style="display:none;">
+
+      <!-- Digital Crop Survey sub-buttons -->
+      <div id="dcsSubButtons" class="sub-button-group" style="display:none;">
+        <button class="sub-btn" id="dcsLevel1Btn">📘 D Level 1</button>
+        <button class="sub-btn" id="dcsLevel2Btn">📗 D Level 2</button>
+      </div>
+
+      <!-- Farmer Registry sub-buttons -->
+      <div id="frSubButtons" class="sub-button-group" style="display:none;">
+        <button class="sub-btn" id="frLevel1Btn">📙 F Level 1</button>
+        <button class="sub-btn" id="frLevel2Btn">📕 F Level 2</button>
+      </div>
+
+    </div>
+    <!-- ============================================================ -->
+    <!-- END SUB-BUTTONS PANEL                                        -->
+    <!-- ============================================================ -->
+
+    <!-- ============================================================ -->
+    <!-- HIDDEN CONTENT — only shown after a sub-button is clicked    -->
+    <!-- ============================================================ -->
+    <div id="contentContainer" style="display:none;">
+
+      <!-- ========== D LEVEL 1 CONTENT ========== -->
+      <div id="dl1Content" class="level-content" style="display:none;">
+
+        <h2>
+          <span class="emoji-bg">📘</span> D Level 1 · Extract Data with Agriculture Server
+        </h2>
+
+        <p class="level-intro">
+          🗄️ First, connect to the <strong>Agriculture Server</strong> and run this query —
+          <strong>strictly blockwise</strong> (one village at a time). 🌾
+        </p>
+
+        <!-- SQL query block -->
+        <div class="code-card">
+          <div class="code-card-header">
+            <span>🧾 SQL — Blockwise Extract</span>
+            <span class="code-tag">T‑SQL</span>
+          </div>
+          <pre><code>DECLARE @village_code VARCHAR(20) = '261242';   -- one village at a time
+
+SELECT
+    b.KhasraNumber,
+    a.OwnerName,
+    a.FathersName,
+    a.KhatiyanNo,
+    lgd.VillageCode,
+    b.TotArea,
+    a.LocationCode,
+    d.LocationName,
+    
+    f.farm_land_plotid
+FROM lr_Khatiyan a
+INNER JOIN lr_Khasra b
+    ON a.LocationCode = b.LocationCode
+   AND a.KhatiyanNo  = b.KhatiyanNo
+INNER JOIN c_lr_Location d
+    ON a.LocationCode = d.LocationCode
+INNER JOIN SC_LGD_MASTER lgd
+    ON a.LocationCode = lgd.LocationCode
+INNER JOIN ILRMS_MAIN.dbo.SK_FARMID f
+    ON  f.village_code COLLATE Latin1_General_CI_AI = @village_code COLLATE Latin1_General_CI_AI   -- village fixed
+    AND CASE
+            WHEN CHARINDEX('/', b.KhasraNumber) > 0
+            THEN LTRIM(RIGHT(b.KhasraNumber, LEN(b.KhasraNumber) - CHARINDEX('/', b.KhasraNumber)))
+            ELSE LTRIM(RTRIM(b.KhasraNumber))
+        END COLLATE Latin1_General_CI_AI
+      = LTRIM(RTRIM(f.Survey_Number)) COLLATE Latin1_General_CI_AI                              -- normalized khasra
+    AND f.ownership_type = 'Single'
+    AND f.Survey_Number IS NOT NULL
+    AND LTRIM(RTRIM(f.Survey_Number)) <> ''
+WHERE (b.Mflag IS NULL OR b.Mflag = 'N')
+  AND lgd.VillageCode = @village_code;                                                          -- scope lr_Khasra to same village</code></pre>
+        </div>
+
+        <!-- QGIS steps -->
+        <h3>
+          <span class="emoji-bg" style="font-size:1.8rem;">🗺️</span> Open QGIS & Export CSV
+        </h3>
+
+        <div class="steps">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              📂 Load the layer in QGIS
+              <small>Drag & drop the result layer or use Layer ▸ Add Layer</small>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              📤 Export to CSV
+              <small>Right‑click layer ▸ Export ▸ Save Features As ▸ CSV</small>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              🌐 Set CRS to default &amp; geometry as WKT
+              <small>Choose the default EPSG and tick "Geometry as WKT"</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Python automation -->
+        <h3>
+          <span class="emoji-bg" style="font-size:1.8rem;">🐍</span> Export Many Layers at Once (CSV Automater)
+        </h3>
+
+        <p class="level-intro">
+          ⚡ Press <strong>Ctrl + Alt + P</strong> to open the Python Console,
+          paste the script below, then <strong>Run</strong> 💨
+        </p>
+
+        <div class="code-card">
+          <div class="code-card-header">
+            <span>🐍 Python — Batch CSV Export</span>
+            <span class="code-tag">QGIS</span>
+          </div>
+          <pre><code>import os
+from qgis.core import QgsVectorFileWriter, QgsProject, QgsMapLayer
+
+output_folder = r"E:\CSVonly"
+os.makedirs(output_folder, exist_ok=True)
+
+vector_layers = [l for l in QgsProject.instance().mapLayers().values() if l.type() == QgsMapLayer.VectorLayer]
+
+for layer in vector_layers:
+    layer_name = layer.name()
+    # Remove invalid characters for filename
+    for char in '&lt;&gt;:"/\\|?*':
+        layer_name = layer_name.replace(char, '_')
+    
+    output_file = os.path.join(output_folder, f"{layer_name}.csv")
+    
+    options = QgsVectorFileWriter.SaveVectorOptions()
+    options.driverName = "CSV"
+    options.fileEncoding = "UTF-8"
+    options.onlySelected = False
+    options.actionOnExistingFile = QgsVectorFileWriter.CreateOrOverwriteFile
+    options.layerOptions = [
+        "CREATE_CSVT=NO",
+        "GEOMETRY=AS_WKT",
+        "LINEFORMAT=&lt;Default&gt;",
+        "SEPARATOR=COMMA",
+        "STRING_QUOTING=IF_AMBIGUOUS",
+        "WRITE_BOM=NO"
+    ]
+    
+    error = QgsVectorFileWriter.writeAsVectorFormatV3(layer, output_file, QgsProject.instance().transformContext(), options)
+    
+    if error[0] == QgsVectorFileWriter.NoError:
+        print(f"✓ Exported: {layer.name()} -&gt; {output_file}")
+        iface.addVectorLayer(output_file, layer.name(), "ogr")
+    else:
+        print(f"✗ Error exporting {layer.name()}: {error[1]}")
+
+print(f"\n✅ All layers exported to: {output_folder}")</code></pre>
+        </div>
+
+        <div class="forward-box">
+          <div class="hint">
+            <span>💾✨</span>
+            Files will be saved to <strong>E:\CSVonly</strong>
+          </div>
+        </div>
+
+      </div>
+      <!-- ========== END D LEVEL 1 CONTENT ========== -->
+
+
+      <!-- ========== D LEVEL 2 CONTENT ========== -->
+      <div id="dl2Content" class="level-content" style="display:none;">
+
+        <h2>
+          <span class="emoji-bg">📗</span> D Level 2 · Prepare the Village Folder &amp; Merge Data
+        </h2>
+
+        <p class="level-intro">
+          📁 First, create a folder named after your <strong>village</strong> (e.g. <code>deythang</code>).
+          Inside it, place the exported <strong>CSV</strong> and the <strong>Extracted Data</strong> Excel file.
+          The Excel file must be named <strong>final.xlsx</strong>. 🌾
+        </p>
+
+        <!-- Folder structure -->
+        <h3>
+          <span class="emoji-bg" style="font-size:1.8rem;">🗂️</span> Folder Structure
+        </h3>
+
+        <div class="code-card">
+          <div class="code-card-header">
+            <span>📂 Folder layout</span>
+            <span class="code-tag">STRUCTURE</span>
+          </div>
+          <pre><code>your_project_folder/
+│
+├── merger.py                  ← python script (outside village folder)
+│
+└── deythang/                  ← village folder (name = village)
+    ├── final.xlsx             ← Extracted Data (2 sheets)
+    │     ├── Sheet1  → survey data (Khasra, Owner, etc.)
+    │     └── Sheet2  → column A = Khasra ID, column B = MultiPolygon WKT
+    │
+    └── *.csv                  ← CSV exported from QGIS</code></pre>
+        </div>
+
+        <!-- Excel Sheet 2 rule -->
+        <h3>
+          <span class="emoji-bg" style="font-size:1.8rem;">📊</span> Sheet 2 Rules
+        </h3>
+
+        <div class="steps">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              📌 Column A = <strong>Khasra ID</strong>
+              <small>Used as the VLOOKUP key</small>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              📌 Column B = <strong>MultiPolygon (WKT)</strong>
+              <small>Geometry copied from the CSV</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sheet 1 column mapping -->
+        <h3>
+          <span class="emoji-bg" style="font-size:1.8rem;">🧮</span> Sheet 1 Column Mapping
+        </h3>
+
+        <div class="table-wrap">
+          <table class="map-table">
+            <thead>
+              <tr>
+                <th>New Column</th>
+                <th>Comes From</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>survey_no</td><td>KhasraNumber</td></tr>
+              <tr><td>sub_survey_no</td><td>NA</td></tr>
+              <tr><td>owner_no</td><td>1</td></tr>
+              <tr><td>owner_name</td><td>OwnerName</td></tr>
+              <tr><td>identifier_name</td><td>FathersName</td></tr>
+              <tr><td>identifier_type</td><td>C/O</td></tr>
+              <tr><td>main_owner_no</td><td>KhatiyanNo</td></tr>
+              <tr><td>extent</td><td>TotArea</td></tr>
+              <tr><td>village_code</td><td><em>(blank / fill later)</em></td></tr>
+              <tr><td>geometry_wkt</td><td>=VLOOKUP(A2, Sheet2!A$2:B$n, 2, 0)</td></tr>
+              <tr><td>farmland_id</td><td>farm_land_plotid</td></tr>
+              <tr><td>farmer_id</td><td>NA</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="level-intro">
+          🧹 <strong>Clean‑up rules:</strong> remove rows where <code>geometry_wkt</code> is blank,
+          remove <code>NA</code> multipolygons, and drop rows with a blank <code>owner_name</code>.
+        </p>
+
+        <!-- Python merger -->
+        <h3>
+          <span class="emoji-bg" style="font-size:1.8rem;">🐍</span>Alternate method if you have python Run the Merger (Magic!)
+        </h3>
+
+        <p class="level-intro">
+          ⚡ Save <code>merger.py</code> <strong>outside</strong> the village folder,
+          run it, type the village folder name when prompted — and watch the magic! ✨
+        </p>
+
+        <div class="code-card">
+          <div class="code-card-header">
+            <span>🐍 merger.py</span>
+            <span class="code-tag">PYTHON</span>
+          </div>
+          <pre><code>import pandas as pd
+import os
+
+# Ask for the folder name (the village name, e.g. "deythang")
+folder_name = input("Enter the folder name (e.g. deythang): ").strip()
+
+# Build path: &lt;current_folder&gt;/&lt;folder_name&gt;/final.xlsx
+current_folder = os.path.dirname(os.path.abspath(__file__))
+excel_file = os.path.join(current_folder, folder_name, "final.xlsx")
+
+print(f"\n📁 Using file: {excel_file}")
+
+# Validate the file exists before doing anything
+if not os.path.exists(excel_file):
+    print(f"❌ ERROR: File not found at {excel_file}")
+    print("   Check the folder name and that final.xlsx exists inside it.")
+    raise SystemExit(1)
+
+# Read the Excel file
+df = pd.read_excel(excel_file, sheet_name=0)
+
+print("=" * 60)
+print("🚀 STARTING STEP 1, 2, 3, 4 &amp; 5")
+print("=" * 60)
+
+# ============================================
+# STEP 1: Rearrange columns
+# ============================================
+print("\n📌 STEP 1: Rearranging columns...")
+
+required_cols = ['KhasraNumber', 'OwnerName', 'FathersName', 'KhatiyanNo', 'TotArea', 'farm_land_plotid']
+missing = [c for c in required_cols if c not in df.columns]
+if missing:
+    print(f"❌ ERROR: Missing required columns in Sheet1: {missing}")
+    print(f"   Available columns: {list(df.columns)}")
+    raise SystemExit(1)
+
+new_df = pd.DataFrame({
+    'KhasraNumber': df['KhasraNumber'],
+    'sub_survey_no': 'NA',
+    'owner_no': 1,
+    'OwnerName': df['OwnerName'],
+    'FathersName': df['FathersName'],
+    'identifier_type': 'C/O',
+    'KhatiyanNo': df['KhatiyanNo'],
+    'TotArea': df['TotArea'],
+    'village_code': '',
+    'geometry_wkt': '',
+    'farmland_id': df['farm_land_plotid'],
+    'farmer_id': 'NA'
+})
+
+print(f"   ✅ Rearranged {len(new_df)} rows")
+
+# ============================================
+# STEP 2: Rename columns
+# ============================================
+print("\n📌 STEP 2: Renaming columns...")
+
+new_df.rename(columns={
+    'KhasraNumber': 'survey_no',
+    'OwnerName': 'owner_name',
+    'FathersName': 'identifier_name',
+    'KhatiyanNo': 'main_owner_no',
+    'TotArea': 'extent'
+}, inplace=True)
+
+print(f"   ✅ Columns renamed successfully")
+print(f"   📋 Final columns: {list(new_df.columns)}")
+
+# ============================================
+# STEP 3: Fill geometry_wkt using VLOOKUP from Sheet2
+# ============================================
+print("\n📌 STEP 3: Filling geometry_wkt from Sheet2...")
+
+try:
+    df_lookup = pd.read_excel(excel_file, sheet_name=1)
+
+    lookup_col = df_lookup.columns[0]
+    geometry_col = df_lookup.columns[1]
+
+    print(f"   📋 Lookup table: {len(df_lookup)} rows")
+    print(f"   🔍 Matching on: '{lookup_col}'")
+    print(f"   📐 Getting geometry from: '{geometry_col}'")
+
+    lookup_dict = dict(zip(df_lookup[lookup_col], df_lookup[geometry_col]))
+
+    new_df['geometry_wkt'] = new_df['survey_no'].map(lookup_dict)
+    new_df['geometry_wkt'] = new_df['geometry_wkt'].fillna('')
+
+    filled = (new_df['geometry_wkt'] != '').sum()
+    unmatched = (new_df['geometry_wkt'] == '').sum()
+
+    print(f"   ✅ Filled geometry_wkt: {filled} rows")
+    print(f"   ⚠️  Unmatched rows: {unmatched} rows")
+
+except Exception as e:
+    print(f"   ⚠️  Could not read Sheet2: {e}")
+    print(f"   ⚠️  geometry_wkt left empty")
+
+# ============================================
+# STEP 4: Delete rows where geometry_wkt is blank
+# ============================================
+print("\n📌 STEP 4: Deleting rows with blank geometry_wkt...")
+
+before_count = len(new_df)
+new_df = new_df[new_df['geometry_wkt'] != ''].reset_index(drop=True)
+after_count = len(new_df)
+deleted_count = before_count - after_count
+
+print(f"   ✅ Before: {before_count} rows")
+print(f"   ✅ After: {after_count} rows")
+print(f"   🗑️  Deleted: {deleted_count} rows with blank geometry_wkt")
+
+# ============================================
+# Save the final file
+# ============================================
+print("\n💾 Saving final file...")
+
+try:
+    with pd.ExcelWriter(excel_file, engine='openpyxl', mode='w') as writer:
+        new_df.to_excel(writer, sheet_name='Sheet1', index=False)
+        try:
+            df_lookup.to_excel(writer, sheet_name='Sheet2', index=False)
+        except:
+            pass
+    print(f"   ✅ Saved to: {excel_file}")
+except PermissionError:
+    new_file = os.path.join(current_folder, folder_name, "final_processed.xlsx")
+    with pd.ExcelWriter(new_file, engine='openpyxl', mode='w') as writer:
+        new_df.to_excel(writer, sheet_name='Sheet1', index=False)
+        try:
+            df_lookup.to_excel(writer, sheet_name='Sheet2', index=False)
+        except:
+            pass
+    print(f"   ⚠️  Original file was locked! Saved to: {new_file}")
+
+print(f"\n✅ ALL STEPS COMPLETED SUCCESSFULLY!")
+print(f"📁 File saved: {excel_file}")
+print(f"📊 Total rows: {len(new_df)}")
+print(f"\n📋 Final column order:")
+for i, col in enumerate(new_df.columns, 1):
+    print(f"   {i}. {col}")
+
+print("\n" + "=" * 60)
+print("🏁 DONE!")
+print("=" * 60)</code></pre>
+        </div>
+
+        <div class="forward-box">
+          <div class="hint">
+            <span>✨🪄</span>
+            Run <strong>merger.py</strong> → type the village name → magic happens!
+          </div>
+        </div>
+
+      </div>
+      <!-- ========== END D LEVEL 2 CONTENT ========== -->
+
+
+
+
+
+
+
+    </div>
+    <!-- ============================================================ -->
+    <!-- END HIDDEN CONTENT                                           -->
+    <!-- ============================================================ -->
+
+  </div>
+
+  <!-- Link to your external JavaScript file -->
+  <script src="script.js"></script>
+
+</body>
+</html>

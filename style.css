@@ -1,0 +1,545 @@
+/* ===== ALL CSS IS KEPT IN THIS STYLE BLOCK ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9f3d9 0%, #f0e7c7 100%);
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Fredoka One', 'Segoe UI', cursive, sans-serif;
+      padding: 1.5rem 1rem 3rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* main play card */
+    .guide-card {
+      max-width: 1100px;
+      width: 100%;
+      background: #fffef0;
+      border-radius: 70px 20px 70px 20px;
+      box-shadow: 0 16px 0 #a8c46b, 0 20px 30px rgba(0, 40, 0, 0.1);
+      padding: 2.5rem 2rem 2rem;
+      border: 5px dashed #8eb06b;
+      position: relative;
+      transition: 0.1s ease;
+    }
+
+    /* cute little bee/leaf decoration */
+    .guide-card::before {
+      content: "🌿";
+      position: absolute;
+      top: -25px;
+      left: 40px;
+      font-size: 3.2rem;
+      transform: rotate(-15deg);
+      filter: drop-shadow(2px 6px 0 #d4e6b0);
+    }
+
+    .guide-card::after {
+      content: "🐞";
+      position: absolute;
+      bottom: -15px;
+      right: 50px;
+      font-size: 2.8rem;
+      transform: rotate(10deg);
+      filter: drop-shadow(2px 6px 0 #d4e6b0);
+    }
+
+    /* HEADERS + TEXT */
+    h1 {
+      font-size: 3.2rem;
+      text-align: center;
+      color: #2e5e1e;
+      text-shadow: 5px 5px 0 #d0e2a8, 0 2px 0 #6a994e;
+      letter-spacing: 2px;
+      word-break: break-word;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h1 span {
+      background: #fff1b8;
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      border: 4px solid #a3b86c;
+      box-shadow: 0 6px 0 #8b9f5a;
+      display: inline-block;
+      transform: rotate(-1deg);
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      color: #3f6b2b;
+      margin: 1.8rem 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 5px dotted #b5cf8e;
+      padding-bottom: 10px;
+      font-weight: 600;
+    }
+
+    h2 .emoji-bg {
+      background: #f5f9e4;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      border: 4px solid #b1cb7a;
+      box-shadow: 0 5px 0 #8aa65a;
+      transform: rotate(5deg);
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      color: #2b4e1b;
+      margin: 1.5rem 0 0.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f2f9e2;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      width: fit-content;
+      border: 3px solid #b5d08b;
+      box-shadow: 0 5px 0 #a1b97a;
+    }
+
+    /* bubble / card layout for Agristack explanation */
+    .stack-bubbles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .bubble {
+      background: #fffaec;
+      border: 4px solid #bcd48b;
+      border-radius: 40px 20px 40px 20px;
+      padding: 1.2rem 1.5rem;
+      flex: 1 1 180px;
+      box-shadow: 0 10px 0 #c2d6a1;
+      font-size: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+
+    .bubble:hover {
+      transform: scale(1.02) translateY(-4px);
+      box-shadow: 0 14px 0 #b1c98f;
+    }
+
+    .bubble .big-icon {
+      font-size: 3.5rem;
+      filter: drop-shadow(2px 4px 0 #deecbb);
+      line-height: 1;
+    }
+
+    .bubble span {
+      font-weight: bold;
+      background: #e2f0cc;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      border: 2px dashed #7fa04a;
+    }
+
+    /* step list - super friendly */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .step-item {
+      background: #ffffffea;
+      border-radius: 50px 20px 50px 20px;
+      padding: 1rem 1.5rem 1rem 1rem;
+      border: 4px solid #cde2a4;
+      box-shadow: 0 8px 0 #b2cd83;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      transition: 0.1s;
+    }
+
+    .step-item:hover {
+      background: #fffff2;
+      transform: translateX(6px);
+    }
+
+    .step-num {
+      background: #ffdd8c;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2d4a1a;
+      border: 4px solid #dbb052;
+      box-shadow: 0 5px 0 #b9882b;
+      flex-shrink: 0;
+      transform: rotate(5deg);
+    }
+
+    .step-text {
+      font-size: 1.45rem;
+      color: #233d17;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .step-text small {
+      display: block;
+      font-size: 1rem;
+      color: #6b8c4b;
+      font-weight: normal;
+      margin-top: 4px;
+    }
+
+    /* fun "move forward" box */
+    .forward-box {
+      background: #def0c0;
+      border-radius: 60px 20px 60px 20px;
+      padding: 1.8rem 1.8rem 1.5rem;
+      margin: 2rem 0 1rem;
+      border: 6px double #8bb05b;
+      box-shadow: 0 12px 0 #b1cd83;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8rem;
+    }
+
+    .forward-box .hint {
+      font-size: 1.8rem;
+      background: #fefee6;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      border: 4px solid #aaca77;
+      flex: 1 1 260px;
+      text-align: center;
+      box-shadow: 0 6px 0 #b6cf8d;
+      color: #2b511b;
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .forward-box .hint span {
+      font-size: 2.2rem;
+      display: block;
+    }
+
+    /* header buttons for Digital Crop Survey & Farmer Registry */
+    .header-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    .header-btn {
+      background: #ffe28c;
+      border: none;
+      font-family: inherit;
+      font-size: 1.5rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 50px;
+      border: 5px solid #f3b33d;
+      box-shadow: 0 8px 0 #c98f1a, 0 10px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      font-weight: bold;
+      color: #3b4f1e;
+      transition: 0.05s linear;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transform: rotate(-1deg);
+      flex: 0 1 auto;
+    }
+
+    .header-btn:active {
+      transform: translateY(6px) rotate(-1deg);
+      box-shadow: 0 2px 0 #c98f1a;
+    }
+
+    .header-btn:hover {
+      background: #ffeda8;
+    }
+
+    /* tiny button / interactive feel */
+    .magic-btn {
+      background: #ffe28c;
+      border: none;
+      font-family: inherit;
+      font-size: 1.8rem;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      border: 5px solid #f3b33d;
+      box-shadow: 0 8px 0 #c98f1a, 0 10px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      font-weight: bold;
+      color: #3b4f1e;
+      transition: 0.05s linear;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transform: rotate(-1deg);
+    }
+
+    .magic-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #c98f1a;
+    }
+
+    .magic-btn:hover {
+      background: #ffeda8;
+    }
+
+/* sub-button panel */
+#subButtonPanel {
+  margin: 1.2rem 0 1.8rem;
+}
+
+.sub-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.sub-btn {
+  background: #c8e6a0;
+  border: 5px solid #8bb05b;
+  border-radius: 50px;
+  padding: 0.8rem 1.6rem;
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #2b4e1b;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #6e8f4b, 0 10px 15px rgba(0,0,0,0.1);
+  transition: 0.05s linear;
+  transform: rotate(-1deg);
+}
+
+.sub-btn:hover {
+  background: #d8f0b8;
+}
+
+.sub-btn:active {
+  transform: translateY(6px) rotate(-1deg);
+  box-shadow: 0 2px 0 #6e8f4b;
+}
+
+@media (max-width: 600px) {
+  .sub-btn {
+    font-size: 1.1rem;
+    padding: 0.6rem 1.2rem;
+  }
+}
+
+
+/* ===== Level content blocks ===== */
+.level-content {
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.level-intro {
+  font-size: 1.4rem;
+  color: #3e5722;
+  background: #fff7dc;
+  padding: 1rem 1.5rem;
+  border-radius: 40px 15px 40px 15px;
+  border: 4px solid #ecd28b;
+  margin: 1.2rem 0;
+  line-height: 1.5;
+}
+
+/* ===== Code card (SQL / Python) ===== */
+.code-card {
+  background: #1e2a14;
+  border-radius: 30px 10px 30px 10px;
+  border: 5px solid #8bb05b;
+  box-shadow: 0 10px 0 #5e7a3c;
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+
+.code-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #33461f;
+  padding: 0.7rem 1.3rem;
+  color: #d9f0b8;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-bottom: 3px dashed #8bb05b;
+}
+
+.code-tag {
+  background: #ffe28c;
+  color: #2b4e1b;
+  padding: 0.15rem 0.8rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  border: 2px solid #dba43c;
+}
+
+.code-card pre {
+  margin: 0;
+  padding: 1.2rem 1.4rem;
+  overflow-x: auto;
+}
+
+.code-card code {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #e6f5c9;
+  white-space: pre;
+}
+
+/* scrollbar for code */
+.code-card pre::-webkit-scrollbar {
+  height: 8px;
+}
+.code-card pre::-webkit-scrollbar-thumb {
+  background: #8bb05b;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .code-card code { font-size: 0.8rem; }
+  .level-intro { font-size: 1.15rem; }
+}
+
+
+/* ===== Sheet1 mapping table ===== */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-radius: 30px 10px 30px 10px;
+  border: 5px solid #8bb05b;
+  box-shadow: 0 10px 0 #5e7a3c;
+}
+
+.map-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fdfef5;
+  font-size: 1.15rem;
+}
+
+.map-table thead {
+  background: #33461f;
+  color: #d9f0b8;
+}
+
+.map-table th {
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  font-size: 1.2rem;
+}
+
+.map-table td {
+  padding: 0.7rem 1.2rem;
+  border-bottom: 2px dashed #cde2a4;
+  color: #2b4e1b;
+}
+
+.map-table tbody tr:hover {
+  background: #eef7d8;
+}
+
+.map-table code {
+  background: #e2f0cc;
+  padding: 0.1rem 0.5rem;
+  border-radius: 20px;
+  font-family: 'Consolas', monospace;
+  color: #2b4e1b;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* footer message */
+    .footer-note {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 1.5rem;
+      color: #63853b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f9ffe8;
+      padding: 0.8rem 1.8rem;
+      border-radius: 80px;
+      border: 3px solid #c6daa0;
+      box-shadow: 0 6px 0 #b6cf8d;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.3rem;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      .step-text {
+        font-size: 1.2rem;
+      }
+      .bubble {
+        font-size: 1.1rem;
+      }
+      .guide-card {
+        padding: 2rem 1rem;
+      }
+      .header-btn {
+        font-size: 1.2rem;
+        padding: 0.7rem 1.2rem;
+      }
+    }
